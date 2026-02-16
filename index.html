@@ -1,0 +1,1151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Monetization Campaign Tracker - 30 Day Performance Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .bismillah {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            margin: 20px 0 0 0;
+            border-radius: 8px;
+            font-size: 18px;
+            font-style: italic;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .dashboard-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .metric-card.positive {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        }
+        
+        .metric-card.negative {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+        }
+        
+        .metric-card.warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        }
+        
+        .metric-label {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .metric-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .metric-change {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #666;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: #667eea;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .data-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .data-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .data-table tbody tr:hover {
+            background: #f5f7fa;
+        }
+        
+        .data-table tbody tr:nth-child(even) {
+            background: #fafafa;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .benchmark {
+            font-size: 12px;
+            color: #888;
+            font-style: italic;
+        }
+        
+        .alert-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .alert-box.success {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            color: #155724;
+        }
+        
+        .alert-box.warning {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            color: #856404;
+        }
+        
+        .alert-box.danger {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            color: #721c24;
+        }
+        
+        .alert-box.info {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            color: #0c5460;
+        }
+        
+        .optimization-checklist {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .checklist-item {
+            padding: 10px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .phase-indicator {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .phase-learning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .phase-optimizing {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .phase-scaling {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .phase-harvest {
+            background: #e2d4f5;
+            color: #5a2d82;
+        }
+        
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .calculator-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #667eea;
+        }
+        
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .calc-input-group {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .calc-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .calc-result {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .calc-result-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .calc-result-value {
+            font-size: 36px;
+            font-weight: bold;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .button {
+                display: none;
+            }
+        }
+        
+        .notes-section {
+            background: #fffef0;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px dashed #667eea;
+            margin: 20px 0;
+        }
+        
+        .notes-textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+        }
+        
+        .notes-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 TikTok Monetization System Campaign Tracker</h1>
+            <p>30-Day Performance Dashboard & Optimization Guide</p>
+            <div class="bismillah">بسم الله الرحمن الرحيم<br>In the name of Allah, the Most Gracious, the Most Merciful</div>
+        </div>
+        
+        <div class="content">
+            
+            <!-- Campaign Overview -->
+            <h2 class="section-title">📊 Campaign Overview</h2>
+            
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div>
+                        <strong>Campaign Name:</strong><br>
+                        <input type="text" class="input-field" id="campaignName" placeholder="TikTok Monetization Launch" style="margin-top: 5px;">
+                    </div>
+                    <div>
+                        <strong>Start Date:</strong><br>
+                        <input type="date" class="input-field" id="startDate" style="margin-top: 5px;">
+                    </div>
+                    <div>
+                        <strong>End Date:</strong><br>
+                        <input type="date" class="input-field" id="endDate" style="margin-top: 5px;">
+                    </div>
+                    <div>
+                        <strong>Daily Budget:</strong><br>
+                        <input type="number" class="input-field" id="dailyBudget" value="40" style="margin-top: 5px;">
+                    </div>
+                    <div>
+                        <strong>Product Price:</strong><br>
+                        <input type="number" class="input-field" id="productPrice" value="37" style="margin-top: 5px;">
+                    </div>
+                    <div>
+                        <strong>Campaign Duration:</strong><br>
+                        <input type="number" class="input-field" id="campaignDays" value="30" style="margin-top: 5px;">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Real-Time Dashboard Summary -->
+            <h2 class="section-title">⚡ Real-Time Performance Dashboard</h2>
+            
+            <div class="dashboard-summary">
+                <div class="metric-card" id="totalSpendCard">
+                    <div class="metric-label">Total Ad Spend</div>
+                    <div class="metric-value" id="totalSpend">$0</div>
+                    <div class="metric-change">of $1,200 budget</div>
+                </div>
+                
+                <div class="metric-card positive" id="totalRevenueCard">
+                    <div class="metric-label">Total Revenue</div>
+                    <div class="metric-value" id="totalRevenue">$0</div>
+                    <div class="metric-change" id="revenueChange">+0% vs target</div>
+                </div>
+                
+                <div class="metric-card" id="netProfitCard">
+                    <div class="metric-label">Net Profit/Loss</div>
+                    <div class="metric-value" id="netProfit">$0</div>
+                    <div class="metric-change" id="roiPercent">0% ROI</div>
+                </div>
+                
+                <div class="metric-card" id="totalSalesCard">
+                    <div class="metric-label">Total Sales</div>
+                    <div class="metric-value" id="totalSales">0</div>
+                    <div class="metric-change">units sold</div>
+                </div>
+                
+                <div class="metric-card" id="conversionCard">
+                    <div class="metric-label">Conversion Rate</div>
+                    <div class="metric-value" id="conversionRate">0%</div>
+                    <div class="metric-change">Target: 6-8%</div>
+                </div>
+                
+                <div class="metric-card" id="cpaCard">
+                    <div class="metric-label">Cost Per Sale</div>
+                    <div class="metric-value" id="costPerSale">$0</div>
+                    <div class="metric-change">Target: $30-50</div>
+                </div>
+            </div>
+            
+            <!-- Daily Tracking Table -->
+            <h2 class="section-title">📅 Daily Performance Tracking</h2>
+            
+            <div style="overflow-x: auto;">
+                <table class="data-table" id="dailyTrackingTable">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Date</th>
+                            <th>Ad Spend</th>
+                            <th>Impressions</th>
+                            <th>Video Views</th>
+                            <th>Link Clicks</th>
+                            <th>Landing Visits</th>
+                            <th>Sales</th>
+                            <th>Revenue</th>
+                            <th>CPA</th>
+                            <th>Daily Profit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dailyTrackingBody">
+                        <!-- Rows will be generated by JavaScript -->
+                    </tbody>
+                    <tfoot style="background: #f8f9fa; font-weight: bold;">
+                        <tr>
+                            <td colspan="2">TOTALS:</td>
+                            <td id="totalSpendFoot">$0</td>
+                            <td id="totalImpressions">0</td>
+                            <td id="totalVideoViews">0</td>
+                            <td id="totalLinkClicks">0</td>
+                            <td id="totalLandingVisits">0</td>
+                            <td id="totalSalesFoot">0</td>
+                            <td id="totalRevenueFoot">$0</td>
+                            <td>—</td>
+                            <td id="totalProfit">$0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            
+            <!-- Campaign Phase Indicator -->
+            <h2 class="section-title">🎯 Campaign Phase & Actions</h2>
+            
+            <div id="phaseIndicator" class="alert-box info">
+                <strong>Current Phase: <span id="currentPhase">Setup</span></strong>
+                <span class="phase-indicator phase-learning" id="phaseLabel">LEARNING PHASE</span>
+                <p id="phaseDescription" style="margin-top: 10px;">Campaign not yet started. Configure settings above and begin tracking.</p>
+            </div>
+            
+            <!-- Optimization Checklist -->
+            <div class="optimization-checklist">
+                <h3 style="margin-bottom: 15px;">✅ Optimization Actions by Phase</h3>
+                
+                <div class="checklist-item">
+                    <strong>Days 1-7: Learning Phase</strong>
+                    <ul style="margin: 10px 0 0 20px; line-height: 1.8;">
+                        <li>✓ DO NOT make any changes to ad creative or targeting</li>
+                        <li>✓ Monitor daily but don't panic at high CPA ($60-100 normal)</li>
+                        <li>✓ Verify Facebook Pixel is firing correctly</li>
+                        <li>✓ Check that landing page loads fast (< 3 seconds)</li>
+                        <li>✓ Respond to any comments on ads within 1 hour</li>
+                        <li>✓ Track which ad creative gets most engagement</li>
+                    </ul>
+                </div>
+                
+                <div class="checklist-item">
+                    <strong>Days 8-14: Optimization Phase</strong>
+                    <ul style="margin: 10px 0 0 20px; line-height: 1.8;">
+                        <li>✓ Pause worst performing ad placements (if any below 2% CTR)</li>
+                        <li>✓ Increase budget by 15-20% if CPA is below $45</li>
+                        <li>✓ Create lookalike audience from purchasers (if 15+ sales)</li>
+                        <li>✓ Test new ad creative variant with best-performing angle</li>
+                        <li>✓ Set up retargeting for video viewers who didn't click</li>
+                        <li>✓ Email non-buyers who visited landing page</li>
+                    </ul>
+                </div>
+                
+                <div class="checklist-item">
+                    <strong>Days 15-21: Scaling Phase</strong>
+                    <ul style="margin: 10px 0 0 20px; line-height: 1.8;">
+                        <li>✓ If ROI positive, increase budget by 25-30%</li>
+                        <li>✓ Launch retargeting campaign ($10-15/day)</li>
+                        <li>✓ Collect and add testimonials to landing page</li>
+                        <li>✓ Create urgency countdown on landing page</li>
+                        <li>✓ Test payment plan vs. single payment conversion</li>
+                        <li>✓ Reach out to buyers for case study testimonials</li>
+                    </ul>
+                </div>
+                
+                <div class="checklist-item">
+                    <strong>Days 22-30: Harvest Phase</strong>
+                    <ul style="margin: 10px 0 0 20px; line-height: 1.8;">
+                        <li>✓ Prepare creative refresh for next 30-day cycle</li>
+                        <li>✓ Email all landing page visitors with "last chance" offer</li>
+                        <li>✓ Send post-purchase email sequence to buyers</li>
+                        <li>✓ Plan backend product offer (Arabic flashcards, etc.)</li>
+                        <li>✓ Document learnings for next campaign iteration</li>
+                        <li>✓ Calculate true ROI including lifetime value</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Key Metrics Benchmarks -->
+            <h2 class="section-title">📈 Performance Benchmarks & Targets</h2>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Your Current</th>
+                        <th>Target Range</th>
+                        <th>Status</th>
+                        <th>Industry Avg</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CPM</strong> (Cost per 1,000 impressions)</td>
+                        <td id="currentCPM">—</td>
+                        <td>$8-15</td>
+                        <td id="cpmStatus">—</td>
+                        <td>$12-20</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CTR</strong> (Click-through rate)</td>
+                        <td id="currentCTR">—</td>
+                        <td>3.5-4.5%</td>
+                        <td id="ctrStatus">—</td>
+                        <td>2-3%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CPC</strong> (Cost per click)</td>
+                        <td id="currentCPC">—</td>
+                        <td>$1.50-2.50</td>
+                        <td id="cpcStatus">—</td>
+                        <td>$2-4</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Landing Page CR</strong> (Conversion rate)</td>
+                        <td id="currentLandingCR">—</td>
+                        <td>6-8%</td>
+                        <td id="landingCRStatus">—</td>
+                        <td>3-5%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CPA</strong> (Cost per acquisition/sale)</td>
+                        <td id="currentCPA">—</td>
+                        <td>$30-50</td>
+                        <td id="cpaStatus">—</td>
+                        <td>$50-80</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ROAS</strong> (Return on ad spend)</td>
+                        <td id="currentROAS">—</td>
+                        <td>1.2-1.5×</td>
+                        <td id="roasStatus">—</td>
+                        <td>1.0-1.3×</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <!-- ROI Calculator -->
+            <h2 class="section-title">🧮 ROI & Lifetime Value Calculator</h2>
+            
+            <div class="calculator-box">
+                <h3>Calculate True Campaign ROI (Including Customer Lifetime Value)</h3>
+                
+                <div class="calculator-grid">
+                    <div class="calc-input-group">
+                        <label class="calc-label">Total Sales (Units)</label>
+                        <input type="number" class="input-field" id="calcSales" value="0" onchange="calculateROI()">
+                    </div>
+                    
+                    <div class="calc-input-group">
+                        <label class="calc-label">Price Per Sale ($)</label>
+                        <input type="number" class="input-field" id="calcPrice" value="37" onchange="calculateROI()">
+                    </div>
+                    
+                    <div class="calc-input-group">
+                        <label class="calc-label">Total Ad Spend ($)</label>
+                        <input type="number" class="input-field" id="calcSpend" value="0" onchange="calculateROI()">
+                    </div>
+                    
+                    <div class="calc-input-group">
+                        <label class="calc-label">Avg Customer LTV ($)</label>
+                        <input type="number" class="input-field" id="calcLTV" value="100" onchange="calculateROI()">
+                        <span class="benchmark">Typical: $75-150</span>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                    <div class="calc-result">
+                        <div class="calc-result-label">Immediate ROI</div>
+                        <div class="calc-result-value" id="immediateROI">0%</div>
+                        <div style="font-size: 14px; margin-top: 5px;">Revenue minus ad spend</div>
+                    </div>
+                    
+                    <div class="calc-result" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                        <div class="calc-result-label">True ROI (with LTV)</div>
+                        <div class="calc-result-value" id="trueROI">0%</div>
+                        <div style="font-size: 14px; margin-top: 5px;">Including future purchases</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; background: white; padding: 15px; border-radius: 8px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; text-align: center;">
+                        <div>
+                            <div style="font-size: 12px; color: #666;">Gross Revenue</div>
+                            <div style="font-size: 24px; font-weight: bold; color: #28a745;" id="grossRevenue">$0</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: #666;">Net Profit (Immediate)</div>
+                            <div style="font-size: 24px; font-weight: bold;" id="netProfitCalc">$0</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: #666;">Total LTV Asset</div>
+                            <div style="font-size: 24px; font-weight: bold; color: #667eea;" id="totalLTVAsset">$0</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: #666;">True Profit (with LTV)</div>
+                            <div style="font-size: 24px; font-weight: bold; color: #11998e;" id="trueProfitCalc">$0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alert System -->
+            <h2 class="section-title">🚨 Smart Alerts & Recommendations</h2>
+            
+            <div id="alertContainer">
+                <div class="alert-box info">
+                    <strong>ℹ️ Welcome!</strong><br>
+                    Start entering your daily metrics in the table above. The dashboard will automatically calculate your performance and provide optimization recommendations.
+                </div>
+            </div>
+            
+            <!-- Notes Section -->
+            <h2 class="section-title">📝 Campaign Notes & Observations</h2>
+            
+            <div class="notes-section">
+                <p style="margin-bottom: 10px; color: #666;"><strong>Use this space to track:</strong> Ad creative changes, audience adjustments, A/B test results, customer feedback, technical issues, or any observations that might impact performance.</p>
+                <textarea class="notes-textarea" id="campaignNotes" placeholder="Example:
+Day 3: Noticed highest engagement on ads posted between 6-8 PM EST
+Day 10: Switched headline from 'Earn $6 RPM' to 'Turn TikTok Into Income' - CTR improved 0.8%
+Day 15: Added testimonial from Ahmed to landing page - conversion improved to 7.2%"></textarea>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div style="text-align: center; margin: 30px 0;">
+                <button class="button" onclick="saveData()">💾 Save Progress</button>
+                <button class="button" onclick="exportData()">📊 Export to CSV</button>
+                <button class="button" onclick="window.print()">🖨️ Print Report</button>
+                <button class="button" onclick="resetData()">🔄 Reset Dashboard</button>
+            </div>
+            
+            <!-- Quick Reference Guide -->
+            <h2 class="section-title">📚 Quick Reference Guide</h2>
+            
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                <h3>Key Definitions:</h3>
+                <ul style="line-height: 2; margin-top: 10px;">
+                    <li><strong>CPM:</strong> Cost per 1,000 ad impressions. Lower is better ($8-15 target).</li>
+                    <li><strong>CTR:</strong> Percentage of people who click your ad. Target 3.5-4.5%.</li>
+                    <li><strong>CPC:</strong> Average cost per link click. Target $1.50-2.50.</li>
+                    <li><strong>Conversion Rate:</strong> % of landing page visitors who buy. Target 6-8%.</li>
+                    <li><strong>CPA:</strong> Total cost to acquire one customer. Target $30-50.</li>
+                    <li><strong>ROAS:</strong> Return on ad spend (Revenue ÷ Spend). Target 1.2-1.5×.</li>
+                    <li><strong>LTV:</strong> Lifetime value - total revenue from a customer over 12 months.</li>
+                </ul>
+                
+                <h3 style="margin-top: 20px;">When to Take Action:</h3>
+                <ul style="line-height: 2; margin-top: 10px;">
+                    <li><strong>CPA above $65:</strong> Review ad creative and landing page urgently.</li>
+                    <li><strong>CTR below 2%:</strong> Ad creative not resonating - test new angles.</li>
+                    <li><strong>Conversion below 4%:</strong> Landing page needs optimization.</li>
+                    <li><strong>ROI negative after Day 21:</strong> Consider pausing to reassess.</li>
+                    <li><strong>ROI positive after Day 14:</strong> Scale budget by 20-30%.</li>
+                </ul>
+            </div>
+            
+            <div style="text-align: center; margin: 40px 0; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; color: white;">
+                <h3 style="margin-bottom: 15px;">May Allah Grant You Success! 🤲</h3>
+                <p style="font-size: 18px; font-style: italic;">وَمَن يَتَّقِ ٱللَّهَ يَجْعَل لَّهُۥ مَخْرَجًا</p>
+                <p style="font-size: 14px; opacity: 0.9; margin-top: 10px;">"And whoever fears Allah - He will make for him a way out" (Qur'an 65:2)</p>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // Initialize the dashboard on load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDashboard();
+            loadSavedData();
+        });
+        
+        // Initialize daily tracking rows
+        function initializeDashboard() {
+            const tbody = document.getElementById('dailyTrackingBody');
+            const days = parseInt(document.getElementById('campaignDays').value) || 30;
+            
+            tbody.innerHTML = '';
+            
+            for (let i = 1; i <= days; i++) {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td><strong>Day ${i}</strong></td>
+                    <td><input type="date" class="input-field" id="date_${i}" onchange="updateDashboard()"></td>
+                    <td><input type="number" class="input-field" id="spend_${i}" value="0" onchange="updateDashboard()" step="0.01"></td>
+                    <td><input type="number" class="input-field" id="impressions_${i}" value="0" onchange="updateDashboard()"></td>
+                    <td><input type="number" class="input-field" id="views_${i}" value="0" onchange="updateDashboard()"></td>
+                    <td><input type="number" class="input-field" id="clicks_${i}" value="0" onchange="updateDashboard()"></td>
+                    <td><input type="number" class="input-field" id="visits_${i}" value="0" onchange="updateDashboard()"></td>
+                    <td><input type="number" class="input-field" id="sales_${i}" value="0" onchange="updateDashboard()"></td>
+                    <td id="revenue_${i}">$0</td>
+                    <td id="cpa_${i}">—</td>
+                    <td id="profit_${i}">$0</td>
+                `;
+            }
+        }
+        
+        // Update all dashboard calculations
+        function updateDashboard() {
+            const days = parseInt(document.getElementById('campaignDays').value) || 30;
+            const price = parseFloat(document.getElementById('productPrice').value) || 37;
+            
+            let totalSpend = 0;
+            let totalImpressions = 0;
+            let totalViews = 0;
+            let totalClicks = 0;
+            let totalVisits = 0;
+            let totalSales = 0;
+            let totalRevenue = 0;
+            
+            // Calculate daily and total metrics
+            for (let i = 1; i <= days; i++) {
+                const spend = parseFloat(document.getElementById(`spend_${i}`).value) || 0;
+                const impressions = parseInt(document.getElementById(`impressions_${i}`).value) || 0;
+                const views = parseInt(document.getElementById(`views_${i}`).value) || 0;
+                const clicks = parseInt(document.getElementById(`clicks_${i}`).value) || 0;
+                const visits = parseInt(document.getElementById(`visits_${i}`).value) || 0;
+                const sales = parseInt(document.getElementById(`sales_${i}`).value) || 0;
+                
+                const revenue = sales * price;
+                const cpa = sales > 0 ? (spend / sales).toFixed(2) : 0;
+                const profit = revenue - spend;
+                
+                document.getElementById(`revenue_${i}`).textContent = `$${revenue.toFixed(0)}`;
+                document.getElementById(`cpa_${i}`).textContent = sales > 0 ? `$${cpa}` : '—';
+                document.getElementById(`profit_${i}`).textContent = `$${profit.toFixed(0)}`;
+                
+                totalSpend += spend;
+                totalImpressions += impressions;
+                totalViews += views;
+                totalClicks += clicks;
+                totalVisits += visits;
+                totalSales += sales;
+                totalRevenue += revenue;
+            }
+            
+            const totalProfit = totalRevenue - totalSpend;
+            const roi = totalSpend > 0 ? ((totalProfit / totalSpend) * 100).toFixed(1) : 0;
+            const conversionRate = totalVisits > 0 ? ((totalSales / totalVisits) * 100).toFixed(1) : 0;
+            const avgCPA = totalSales > 0 ? (totalSpend / totalSales).toFixed(2) : 0;
+            
+            // Update dashboard cards
+            document.getElementById('totalSpend').textContent = `$${totalSpend.toFixed(0)}`;
+            document.getElementById('totalRevenue').textContent = `$${totalRevenue.toFixed(0)}`;
+            document.getElementById('netProfit').textContent = `$${totalProfit.toFixed(0)}`;
+            document.getElementById('totalSales').textContent = totalSales;
+            document.getElementById('conversionRate').textContent = `${conversionRate}%`;
+            document.getElementById('costPerSale').textContent = totalSales > 0 ? `$${avgCPA}` : '$0';
+            document.getElementById('roiPercent').textContent = `${roi}% ROI`;
+            
+            // Update footer totals
+            document.getElementById('totalSpendFoot').textContent = `$${totalSpend.toFixed(0)}`;
+            document.getElementById('totalImpressions').textContent = totalImpressions.toLocaleString();
+            document.getElementById('totalVideoViews').textContent = totalViews.toLocaleString();
+            document.getElementById('totalLinkClicks').textContent = totalClicks.toLocaleString();
+            document.getElementById('totalLandingVisits').textContent = totalVisits.toLocaleString();
+            document.getElementById('totalSalesFoot').textContent = totalSales;
+            document.getElementById('totalRevenueFoot').textContent = `$${totalRevenue.toFixed(0)}`;
+            document.getElementById('totalProfit').textContent = `$${totalProfit.toFixed(0)}`;
+            
+            // Update card colors based on performance
+            updateCardColors(totalProfit, roi, conversionRate, avgCPA);
+            
+            // Update benchmarks table
+            updateBenchmarks(totalSpend, totalImpressions, totalClicks, totalVisits, totalSales, totalRevenue);
+            
+            // Update phase and alerts
+            updatePhaseIndicator();
+            updateAlerts(totalSpend, totalSales, conversionRate, avgCPA, roi);
+            
+            // Update ROI calculator
+            document.getElementById('calcSales').value = totalSales;
+            document.getElementById('calcSpend').value = totalSpend.toFixed(0);
+            calculateROI();
+        }
+        
+        // Update card styling based on performance
+        function updateCardColors(profit, roi, conversionRate, cpa) {
+            const netCard = document.getElementById('netProfitCard');
+            const convCard = document.getElementById('conversionCard');
+            const cpaCard = document.getElementById('cpaCard');
+            
+            // Net profit card
+            netCard.className = 'metric-card';
+            if (profit > 200) netCard.classList.add('positive');
+            else if (profit < -200) netCard.classList.add('negative');
+            else netCard.classList.add('warning');
+            
+            // Conversion rate card
+            convCard.className = 'metric-card';
+            if (conversionRate >= 6) convCard.classList.add('positive');
+            else if (conversionRate >= 4) convCard.classList.add('warning');
+            else if (conversionRate > 0) convCard.classList.add('negative');
+            
+            // CPA card
+            cpaCard.className = 'metric-card';
+            if (cpa > 0 && cpa <= 50) cpaCard.classList.add('positive');
+            else if (cpa > 50 && cpa <= 65) cpaCard.classList.add('warning');
+            else if (cpa > 65) cpaCard.classList.add('negative');
+        }
+        
+        // Update benchmarks comparison
+        function updateBenchmarks(spend, impressions, clicks, visits, sales, revenue) {
+            const cpm = impressions > 0 ? ((spend / impressions) * 1000).toFixed(2) : 0;
+            const ctr = impressions > 0 ? ((clicks / impressions) * 100).toFixed(2) : 0;
+            const cpc = clicks > 0 ? (spend / clicks).toFixed(2) : 0;
+            const landingCR = visits > 0 ? ((sales / visits) * 100).toFixed(1) : 0;
+            const cpa = sales > 0 ? (spend / sales).toFixed(2) : 0;
+            const roas = spend > 0 ? (revenue / spend).toFixed(2) : 0;
+            
+            document.getElementById('currentCPM').textContent = `$${cpm}`;
+            document.getElementById('currentCTR').textContent = `${ctr}%`;
+            document.getElementById('currentCPC').textContent = `$${cpc}`;
+            document.getElementById('currentLandingCR').textContent = `${landingCR}%`;
+            document.getElementById('currentCPA').textContent = sales > 0 ? `$${cpa}` : '—';
+            document.getElementById('currentROAS').textContent = spend > 0 ? `${roas}×` : '—';
+            
+            // Status indicators
+            document.getElementById('cpmStatus').textContent = cpm >= 8 && cpm <= 15 ? '✅ Good' : cpm > 0 ? '⚠️ Check' : '—';
+            document.getElementById('ctrStatus').textContent = ctr >= 3.5 ? '✅ Good' : ctr > 0 ? '⚠️ Low' : '—';
+            document.getElementById('cpcStatus').textContent = cpc >= 1.5 && cpc <= 2.5 ? '✅ Good' : cpc > 0 ? '⚠️ Check' : '—';
+            document.getElementById('landingCRStatus').textContent = landingCR >= 6 ? '✅ Great' : landingCR >= 4 ? '✅ Good' : landingCR > 0 ? '⚠️ Low' : '—';
+            document.getElementById('cpaStatus').textContent = cpa > 0 && cpa <= 50 ? '✅ Excellent' : cpa <= 65 ? '✅ Good' : cpa > 0 ? '⚠️ High' : '—';
+            document.getElementById('roasStatus').textContent = roas >= 1.2 ? '✅ Profitable' : roas >= 1.0 ? '✅ Break-even' : roas > 0 ? '⚠️ Unprofitable' : '—';
+        }
+        
+        // Update campaign phase
+        function updatePhaseIndicator() {
+            const days = parseInt(document.getElementById('campaignDays').value) || 30;
+            const totalSpend = parseFloat(document.getElementById('totalSpend').textContent.replace('$', '')) || 0;
+            const dailyBudget = parseFloat(document.getElementById('dailyBudget').value) || 40;
+            const currentDay = Math.ceil(totalSpend / dailyBudget);
+            
+            let phase = 'Setup';
+            let phaseClass = 'phase-learning';
+            let description = 'Campaign not yet started.';
+            
+            if (currentDay >= 1 && currentDay <= 7) {
+                phase = 'Learning Phase (Days 1-7)';
+                phaseClass = 'phase-learning';
+                description = 'Algorithm is learning. DO NOT make changes. Monitor metrics but expect high CPA ($60-100). Focus on data collection.';
+            } else if (currentDay >= 8 && currentDay <= 14) {
+                phase = 'Optimization Phase (Days 8-14)';
+                phaseClass = 'phase-optimizing';
+                description = 'Algorithm optimized. Now you can make adjustments. Pause underperforming placements, test new creative variants, set up retargeting.';
+            } else if (currentDay >= 15 && currentDay <= 21) {
+                phase = 'Scaling Phase (Days 15-21)';
+                phaseClass = 'phase-scaling';
+                description = 'Peak performance period. If profitable, increase budget 25-30%. Launch retargeting campaigns. Add social proof to landing page.';
+            } else if (currentDay >= 22) {
+                phase = 'Harvest Phase (Days 22-30)';
+                phaseClass = 'phase-harvest';
+                description = 'Final push. Email all visitors with urgency. Collect testimonials. Plan next campaign iteration. Document all learnings.';
+            }
+            
+            document.getElementById('currentPhase').textContent = phase;
+            document.getElementById('phaseLabel').textContent = phase.toUpperCase();
+            document.getElementById('phaseLabel').className = `phase-indicator ${phaseClass}`;
+            document.getElementById('phaseDescription').textContent = description;
+        }
+        
+        // Generate smart alerts
+        function updateAlerts(spend, sales, conversionRate, cpa, roi) {
+            const alertContainer = document.getElementById('alertContainer');
+            alertContainer.innerHTML = '';
+            
+            // High CPA alert
+            if (cpa > 65 && sales > 0) {
+                alertContainer.innerHTML += `
+                    <div class="alert-box danger">
+                        <strong>⚠️ High Cost Per Acquisition!</strong><br>
+                        Your CPA is $${cpa}, which is above the $65 threshold. 
+                        <ul style="margin: 10px 0 0 20px;">
+                            <li>Review ad creative - is it attracting qualified buyers?</li>
+                            <li>Check landing page speed and mobile optimization</li>
+                            <li>Consider tightening audience targeting</li>
+                            <li>Test a more direct value proposition in ad copy</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            // Low conversion alert
+            if (conversionRate > 0 && conversionRate < 4) {
+                alertContainer.innerHTML += `
+                    <div class="alert-box warning">
+                        <strong>⚠️ Low Conversion Rate</strong><br>
+                        Your landing page is converting at ${conversionRate}% (target: 6-8%).
+                        <ul style="margin: 10px 0 0 20px;">
+                            <li>Add more testimonials and social proof</li>
+                            <li>Make the value stack more prominent</li>
+                            <li>Test adding exit-intent popup with discount</li>
+                            <li>Ensure mobile experience is optimized</li>
+                            <li>Check heatmaps to see where visitors drop off</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            // Excellent performance alert
+            if (roi > 30 && sales >= 5) {
+                alertContainer.innerHTML += `
+                    <div class="alert-box success">
+                        <strong>🎉 Excellent Performance!</strong><br>
+                        Your ROI is ${roi}% with ${sales} sales. This is outstanding!
+                        <ul style="margin: 10px 0 0 20px;">
+                            <li>Consider increasing daily budget by 25-30%</li>
+                            <li>Create lookalike audiences from your purchasers</li>
+                            <li>Test scaling to similar geographic markets</li>
+                            <li>Document what's working for future campaigns</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            // Break-even/profitable alert
+            if (roi >= 0 && roi <= 30 && sales >= 10) {
+                alertContainer.innerHTML += `
+                    <div class="alert-box success">
+                        <strong>✅ You're Profitable!</strong><br>
+                        Current ROI: ${roi}% with ${sales} sales. You're on track!
+                        <ul style="margin: 10px 0 0 20px;">
+                            <li>Continue current strategy - it's working</li>
+                            <li>Focus on backend offers to increase customer LTV</li>
+                            <li>Collect testimonials from happy customers</li>
+                            <li>Plan your next product launch for this audience</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            // Need more data
+            if (sales < 5 && spend > 200) {
+                alertContainer.innerHTML += `
+                    <div class="alert-box info">
+                        <strong>ℹ️ Gathering Data</strong><br>
+                        You have ${sales} sales so far. Continue monitoring - you need at least 10-15 conversions before making major changes to your campaign.
+                    </div>
+                `;
+            }
+            
+            // If no specific alerts, show general encouragement
+            if (alertContainer.innerHTML === '') {
+                alertContainer.innerHTML = `
+                    <div class="alert-box info">
+                        <strong>✅ Campaign Running Normally</strong><br>
+                        Your metrics are within expected ranges. Continue monitoring daily and follow the phase-specific optimization checklist above.
+                    </div>
+                `;
+            }
+        }
+        
+        // ROI Calculator
+        function calculateROI() {
+            const sales = parseInt(document.getElementById('calcSales').value) || 0;
+            const price = parseFloat(document.getElementById('calcPrice').value) || 37;
+            const spend = parseFloat(document.getElementById('calcSpend').value) || 0;
+            const ltv = parseFloat(document.getElementById('calcLTV').value) || 100;
+            
+            const revenue = sales * price;
+            const netProfit = revenue - spend;
+            const immediateROI = spend > 0 ? ((netProfit / spend) * 100).toFixed(1) : 0;
+            
+            const totalLTV = sales * ltv;
+            const trueProfit = totalLTV - spend;
+            const trueROIValue = spend > 0 ? ((trueProfit / spend) * 100).toFixed(1) : 0;
+            
+            document.getElementById('grossRevenue').textContent = `$${revenue.toFixed(0)}`;
+            document.getElementById('netProfitCalc').textContent = `$${netProfit.toFixed(0)}`;
+            document.getElementById('totalLTVAsset').textContent = `$${totalLTV.toFixed(0)}`;
+            document.getElementById('trueProfitCalc').textContent = `$${trueProfit.toFixed(0)}`;
+            document.getElementById('immediateROI').textContent = `${immediateROI}%`;
+            document.getElementById('trueROI').textContent = `${trueROIValue}%`;
+            
+            // Color code the profit
+            const netProfitElem = document.getElementById('netProfitCalc');
+            netProfitElem.style.color = netProfit >= 0 ? '#28a745' : '#dc3545';
+            
+            const trueProfitElem = document.getElementById('trueProfitCalc');
+            trueProfitElem.style.color = trueProfit >= 0 ? '#28a745' : '#dc3545';
+        }
+        
+        // Save data to localStorage
+        function saveData() {
+            const days = parseInt(document.getElementById('campaignDays').value) || 30;
+            const data = {
+                campaignName: document.getElementById('campaignName').value,
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                dailyBudget: document.getElementById('dailyBudget').value,
+                productPrice: document.getElementById('productPrice').value,
+                campaignDays: days,
+                notes: document.getElementById('campaignNotes').value,
+                dailyData: []
+            };
+            
+            for (let i = 1; i <= days; i++) {
+                data.dailyData.push({
+                    day: i,
+                    date: document.getElementById(`date_${i}`).value,
+                    spend: document.getElementById(`spend_${i}`).value,
+                    impressions: document.getElementById(`impressions_${i}`).value,
+                    views: document.getElementById(`views_${i}`).value,
+                    clicks: document.getElementById(`clicks_${i}`).value,
+                    visits: document.getElementById(`visits_${i}`).value,
+                    sales: document.getElementById(`sales_${i}`).value
+                });
+            }
+            
+            localStorage.setItem('tiktokCampaignData', JSON.stringify(data));
+            alert('✅ Data saved successfully! Your progress is now stored in your browser.');
+        }
+        
+        // Load saved data
+        function loadSavedData() {
+            const savedData = localStorage.getItem('tiktokCampaignData');
+            if (!savedData) return;
+            
+            try {
+                const data = JSON.parse(savedData);
+                
+                document.getElementById('campaignName').value = data.campaignName || '';
+                document.getElementById('startDate').value = data.startDate || '';
+                document.getElementById('endDate').value = data.endDate || '';
+                document.getElementById('dailyBudget').value = data.dailyBudget || 40;
+                document.getElementById('productPrice').value = data.productPrice || 37;
+                document.getElementById('campaignDays').value = data.campaignDays || 30;
+                document.getElementById('campaignNotes').value = data.notes || '';
+                
+                initializeDashboard();
+                
+                data.dailyData.forEach(day => {
+                    if (document.getElementById(`date_${day.day}`)) {
+                        document.getElementById(`date_${day.day}`).value = day.date || '';
+                        document.getElementById(`spend_${day.day}`).value = day.spend || 0;
+                        document.getElementById(`impressions_${day.day}`).value = day.impressions || 0;
+                        document.getElementById(`views_${day.day}`).value = day.views || 0;
+                        document.getElementById(`clicks_${day.day}`).value = day.clicks || 0;
+                        document.getElementById(`visits_${day.day}`).value = day.visits || 0;
+                        document.getElementById(`sales_${day.day}`).value = day.sales || 0;
+                    }
+                });
+                
+                updateDashboard();
+                alert('✅ Previous data loaded successfully!');
+            } catch (e) {
+                console.error('Error loading saved data:', e);
+            }
+        }
+        
+        // Export to CSV
+        function exportData() {
+            const days = parseInt(document.getElementById('campaignDays').value) || 30;
+            let csv = 'Day,Date,Ad Spend,Impressions,Video Views,Link Clicks,Landing Visits,Sales,Revenue,CPA,Daily Profit\n';
+            
+            const price = parseFloat(document.getElementById('productPrice').value) || 37;
+            
+            for (let i = 1; i <= days; i++) {
+                const date = document.getElementById(`date_${i}`).value || '';
+                const spend = document.getElementById(`spend_${i}`).value || 0;
+                const impressions = document.getElementById(`impressions_${i}`).value || 0;
+                const views = document.getElementById(`views_${i}`).value || 0;
+                const clicks = document.getElementById(`clicks_${i}`).value || 0;
+                const visits = document.getElementById(`visits_${i}`).value || 0;
+                const sales = document.getElementById(`sales_${i}`).value || 0;
+                const revenue = sales * price;
+                const cpa = sales > 0 ? (spend / sales).toFixed(2) : 0;
+                const profit = revenue - spend;
+                
+                csv += `${i},${date},${spend},${impressions},${views},${clicks},${visits},${sales},${revenue},${cpa},${profit}\n`;
+            }
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'tiktok-campaign-data.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+        
+        // Reset dashboard
+        function resetData() {
+            if (confirm('⚠️ Are you sure you want to reset all data? This cannot be undone.')) {
+                localStorage.removeItem('tiktokCampaignData');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
